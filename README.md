@@ -7,9 +7,9 @@
  
 | 作品 | 内容 | ソースコード（このリポジトリ内のフォルダ） | 作品紹介（README） | プレイ動画 |
 |---|---|---|---|---|
-| CaringFailures | 化け物をお世話する3Dのサバイバルホラー。個人開発（約2か月半でβ版） | [CaringFailures/](.CaringFailures) | [GitHub](https://github.com/Shuto0577/CaringFailures) | [YouTube](https://youtu.be/rKZcAX_y5iw) |
-| SquareDeviant | パリィアクションと弾幕シューティングの2Dゲーム。個人開発（約1年） | [SquareDeviant/](SquareDeviant) | [GitHub](https://github.com/Shuto0577/SquareDeviant) | [YouTube](https://youtu.be/XPA6sUci-JA) |
-| CLOSED SPACE, CLOSED MIND | 大学のプロジェクト学習で作っている3Dアクション。15人のチーム開発のうち、自分が書いたスクリプトだけ | [CLOSED_SPACE_CLOSED_MIND/](CLOSED_SPACE_CLOSED_MIND) | [GitHub](https://github.com/Shuto0577/TeamDev_3DAction_Game) | [YouTube](https://youtu.be/rMBgxXeTPgk) |
+| CaringFailures | 化け物をお世話する3Dのサバイバルホラー。個人開発（約2か月半でβ版） | [CaringFailures/](./CaringFailures) | [GitHub](https://github.com/Shuto0577/CaringFailures) | [YouTube](https://youtu.be/rKZcAX_y5iw) |
+| SquareDeviant | パリィアクションと弾幕シューティングの2Dゲーム。個人開発（約1年） | [SquareDeviant/](./SquareDeviant) | [GitHub](https://github.com/Shuto0577/SquareDeviant) | [YouTube](https://youtu.be/XPA6sUci-JA) |
+| CLOSED SPACE, CLOSED MIND | 大学のプロジェクト学習で作っている3Dアクション。15人のチーム開発のうち、自分が書いたスクリプトだけ | [CLOSED_SPACE_CLOSED_MIND/](./CLOSED_SPACE_CLOSED_MIND) | [GitHub](https://github.com/Shuto0577/TeamDev_3DAction_Game) | [YouTube](https://youtu.be/rMBgxXeTPgk) |
  
 ---
  
@@ -31,11 +31,11 @@
  
 プレイヤーの行動から焦りを検知し、ボスの攻め方を変える仕組みです。
  
-1. [PanicDetector.cs](CLOSED_SPACE_CLOSED_MIND/Features/Player/Scripts/Panic/PanicDetector.cs)：毎フレームの観測値をまとめ、各指標に渡して、焦り度（0〜100）を公開する
-2. [PanicSignal.cs](CLOSED_SPACE_CLOSED_MIND/Features/Player/Scripts/Panic/PanicSignal.cs) と8つの指標（`FlightSignal`、`GuardSpamSignal`、`AimJitterSignal`、`TrapSignal`、`AimCancelSignal`、`HitChainSignal`、`WeaponThrashSignal`、`HealMashSignal`）：1指標1クラスで判定する
-3. [PanicScoreCalculator.cs](CLOSED_SPACE_CLOSED_MIND/Features/Player/Scripts/Panic/PanicScoreCalculator.cs)：各指標を合算する
-4. [TutorialBossPanicPressure.cs](CLOSED_SPACE_CLOSED_MIND/Features/Enemy/Scripts/TutorialBoss/TutorialBossPanicPressure.cs)：焦りの段階と系統から追い込み方を決め、攻撃間隔・攻撃の選ばれやすさ・間合いに補正をかける。追い込みには最大時間と命中数の上限を設け、必ず息継ぎを挟む
-5. テスト：[TutorialBossPanicPressureTests.cs](CLOSED_SPACE_CLOSED_MIND/Tests/EditMode/Features/Enemy/TutorialBoss/TutorialBossPanicPressureTests.cs)、[PanicSignalTests.cs](CLOSED_SPACE_CLOSED_MIND/Tests/EditMode/Features/Player/Panic/PanicSignalTests.cs)
+1. [PanicDetector.cs](CLOSED_SPACE_CLOSED_MIND/Player/Panic/PanicDetector.cs)：毎フレームの観測値をまとめ、各指標に渡して、焦り度（0〜100）を公開する
+2. [PanicSignal.cs](CLOSED_SPACE_CLOSED_MIND/Player/Panic/PanicSignal.cs) と8つの指標（`FlightSignal`、`GuardSpamSignal`、`AimJitterSignal`、`TrapSignal`、`AimCancelSignal`、`HitChainSignal`、`WeaponThrashSignal`、`HealMashSignal`）：1指標1クラスで判定する
+3. [PanicScoreCalculator.cs](CLOSED_SPACE_CLOSED_MIND/Player/Panic/PanicScoreCalculator.cs)：各指標を合算する
+4. [TutorialBossPanicPressure.cs](CLOSED_SPACE_CLOSED_MIND/Enemy/TutorialBoss/TutorialBossPanicPressure.cs)：焦りの段階と系統から追い込み方を決め、攻撃間隔・攻撃の選ばれやすさ・間合いに補正をかける。追い込みには最大時間と命中数の上限を設け、必ず息継ぎを挟む
+5. テスト：[TutorialBossPanicPressureTests.cs](CLOSED_SPACE_CLOSED_MIND/Tests/Enemy/TutorialBoss/TutorialBossPanicPressureTests.cs)、[PanicSignalTests.cs](CLOSED_SPACE_CLOSED_MIND/Tests/Player/Panic/PanicSignalTests.cs)
  
 ### 3. お世話対象（化け物）のステートマシン（CaringFailures）
  
@@ -52,53 +52,51 @@
 - 使用技術：Unity 6000.4.5f1、C#、UniTask、DOTween
  
 ### SquareDeviant
-- `Scripts/`：ゲームのスクリプト全部
+- ゲームのスクリプト全部（フォルダ直下）
 - 使用技術：Unity 6000.3.10f1（URP）、C#、UniTask、DOTween、Input System
 - 最初に作った作品です。入力と行動が同じクラスにあるなど、責務分離が不十分な箇所があります。この反省をCaringFailuresの設計に生かしました。
  
 ### CLOSED_SPACE_CLOSED_MIND
-- チーム開発のうち、自分が書いたスクリプトだけを、元のフォルダ構成のまま載せています（パスはプロジェクトの `Assets/_Project/` からの相対パス）。
+- チーム開発のうち、自分が書いたスクリプトだけを載せています。読みやすいよう、元のプロジェクトの `Features/〇〇/Scripts/` のような階層は省いています。
 - 他のメンバーが書いたクラスを参照しているため、単体では動きません。
 - 次のファイルには、他のメンバーによる修正が一部含まれています。
  
 <details>
-<summary>他メンバーの修正を一部含むファイル（35件）</summary>
+<summary>他メンバーの修正を一部含むファイル（33件）</summary>
  
-- Features/Combat/Scripts/EnemyMeleeHitbox.cs
-- Features/Combat/Scripts/PlayerMeleeHitbox.cs
-- Features/Enemy/Scripts/EnemyBaseController.cs
-- Features/Enemy/Scripts/EnemyStatus.cs
-- Features/Enemy/Scripts/HakanageBoss/HakanageBossController.cs
-- Features/Enemy/Scripts/HakanageBoss/HakanageBossLiquidProjectile.cs
-- Features/Enemy/Scripts/HakanageBoss/HakanageBossPoisonArea.cs
-- Features/Enemy/Scripts/HakanageBoss/States/HakanageBossDeathState.cs
-- Features/Enemy/Scripts/HakanageBoss/States/HakanageBossNormalAttack1State.cs
-- Features/Enemy/Scripts/HakanageBoss/States/HakanageBossNormalAttack2State.cs
-- Features/Enemy/Scripts/HakanageBoss/States/HakanageBossSpecialAttackState.cs
-- Features/Enemy/Scripts/KurageBoss/KurageBossController.cs
-- Features/Enemy/Scripts/KurageBoss/KurageBossStabThrustEffect.cs
-- Features/Enemy/Scripts/TutorialBoss/TutorialBossController.cs
-- Features/Enemy/Scripts/TutorialBoss/States/TutorialBossCapturedState.cs
-- Features/Enemy/Scripts/TutorialBoss/States/TutorialBossChaseState.cs
-- Features/Enemy/Scripts/TutorialBoss/States/TutorialBossFlinchState.cs
-- Features/Enemy/Scripts/TutorialBoss/States/TutorialBossGuardAdvanceState.cs
-- Features/Enemy/Scripts/TutorialBoss/States/TutorialBossNormalAttack2State.cs
-- Features/Enemy/Scripts/TutorialBoss/States/TutorialBossNormalAttackState.cs
-- Features/Enemy/Scripts/TutorialBoss/States/TutorialBossPatrolState.cs
-- Features/Enemy/Scripts/TutorialBoss/States/TutorialBossSearchState.cs
-- Features/Enemy/Scripts/TutorialBoss/States/TutorialBossSoundInvestigateState.cs
-- Features/Enemy/Scripts/TutorialBoss/States/TutorialBossSpecialAttackState.cs
-- Features/Player/Scripts/PlayerController.cs
-- Features/Player/Scripts/PlayerDeathHandler.cs
-- Features/Player/Scripts/PlayerEscapeHandler.cs
-- Features/Player/Scripts/PlayerQuickFoodUser.cs
-- Features/Player/Scripts/PlayerTargetManager.cs
-- Features/Player/Scripts/Weapons/HammerStates.cs
-- Features/Player/Scripts/Weapons/IResettableWeapon.cs
-- Features/Playtest/Scripts/PlaytestLoadout.cs
-- Features/Playtest/Scripts/PlaytestPrepGuide.cs
-- Tests/EditMode/Features/Player/PlayerQuickFoodUserTests.cs
-- UI/Common/Scripts/UIInputActionMap.cs
+- Combat/EnemyMeleeHitbox.cs
+- Combat/PlayerMeleeHitbox.cs
+- Enemy/EnemyBaseController.cs
+- Enemy/EnemyStatus.cs
+- Enemy/HakanageBoss/HakanageBossController.cs
+- Enemy/HakanageBoss/HakanageBossLiquidProjectile.cs
+- Enemy/HakanageBoss/HakanageBossPoisonArea.cs
+- Enemy/HakanageBoss/States/HakanageBossDeathState.cs
+- Enemy/HakanageBoss/States/HakanageBossNormalAttack1State.cs
+- Enemy/HakanageBoss/States/HakanageBossNormalAttack2State.cs
+- Enemy/HakanageBoss/States/HakanageBossSpecialAttackState.cs
+- Enemy/KurageBoss/KurageBossController.cs
+- Enemy/KurageBoss/KurageBossStabThrustEffect.cs
+- Enemy/TutorialBoss/TutorialBossController.cs
+- Enemy/TutorialBoss/States/TutorialBossCapturedState.cs
+- Enemy/TutorialBoss/States/TutorialBossChaseState.cs
+- Enemy/TutorialBoss/States/TutorialBossFlinchState.cs
+- Enemy/TutorialBoss/States/TutorialBossGuardAdvanceState.cs
+- Enemy/TutorialBoss/States/TutorialBossNormalAttack2State.cs
+- Enemy/TutorialBoss/States/TutorialBossNormalAttackState.cs
+- Enemy/TutorialBoss/States/TutorialBossPatrolState.cs
+- Enemy/TutorialBoss/States/TutorialBossSearchState.cs
+- Enemy/TutorialBoss/States/TutorialBossSoundInvestigateState.cs
+- Enemy/TutorialBoss/States/TutorialBossSpecialAttackState.cs
+- Player/PlayerController.cs
+- Player/PlayerDeathHandler.cs
+- Player/PlayerEscapeHandler.cs
+- Player/PlayerQuickFoodUser.cs
+- Player/PlayerTargetManager.cs
+- Player/Weapons/HammerStates.cs
+- Player/Weapons/IResettableWeapon.cs
+- Tests/Player/PlayerQuickFoodUserTests.cs
+- UI/Common/UIInputActionMap.cs
  
 </details>
  
@@ -107,14 +105,14 @@
 <details>
 <summary>他メンバーが切り出した設定ファイル（9件）</summary>
  
-- Features/Enemy/Scripts/KurageBoss/KurageBossOrbitSettings.cs
-- Features/Enemy/Scripts/KurageBoss/KurageBossStabSettings.cs
-- Features/Enemy/Scripts/TutorialBoss/TutorialBossEngagementSettings.cs
-- Features/Enemy/Scripts/TutorialBoss/TutorialBossGrabSettings.cs
-- Features/Enemy/Scripts/TutorialBoss/TutorialBossMovementSettings.cs
-- Features/Enemy/Scripts/TutorialBoss/TutorialBossNormalAttack2Settings.cs
-- Features/Enemy/Scripts/TutorialBoss/TutorialBossNormalAttackSettings.cs
-- Features/Enemy/Scripts/TutorialBoss/TutorialBossSightSettings.cs
-- Features/Enemy/Scripts/TutorialBoss/TutorialBossSpecialAttackSettings.cs
+- Enemy/KurageBoss/KurageBossOrbitSettings.cs
+- Enemy/KurageBoss/KurageBossStabSettings.cs
+- Enemy/TutorialBoss/TutorialBossEngagementSettings.cs
+- Enemy/TutorialBoss/TutorialBossGrabSettings.cs
+- Enemy/TutorialBoss/TutorialBossMovementSettings.cs
+- Enemy/TutorialBoss/TutorialBossNormalAttack2Settings.cs
+- Enemy/TutorialBoss/TutorialBossNormalAttackSettings.cs
+- Enemy/TutorialBoss/TutorialBossSightSettings.cs
+- Enemy/TutorialBoss/TutorialBossSpecialAttackSettings.cs
  
 </details>
