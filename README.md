@@ -18,13 +18,13 @@
 
 ### 1. 一人称の手の動き（CaringFailures）
 
-多くのゲームでは、物を拾ったりボタンを押したりするときの手の動きは、スムーズさを優先して簡略化されています。本作は一人称で、飼育員のような生々しさを出したかったため、手が実際に物を掴んで追従し、ボタンにも実際に触れて押すように処理しています。テストプレイで動きへの不満は出ず、スムーズさとリアルさを両立できました。
+本作は一人称で、飼育員のような生々しさを出したかったため、手が実際に物を掴んで追従し、ボタンにも実際に触れて押すように処理しています。テストプレイで動きへの不満は出ず、スムーズさとリアルさを両立できました。
 
 設計は「司令塔が1つあり、左右の手がそれぞれ自分の状態を持つ」形です。
 
-1. [PlayerHands.cs](CaringFailures/Scripts/Player/Hands/PlayerHands.cs)：司令塔。拾う・置く・使う・触れる・読むといった要求を受け、一連の動作（Sequence）を1つずつ起動し、左右の手へ状態を渡す。動かす起点はアイテムで、手はアイテムの掴む位置（GripPoint）へ毎フレーム追従する
+1. [PlayerHands.cs](CaringFailures/Scripts/Player/Hands/PlayerHands.cs)：司令塔。拾う・置く・使う・触れる・読むといった要求を受け、一連の動作（Sequence）を1つずつ起動し、左右の手へ状態を渡す。毎フレーム、先にアイテムの姿勢を決めてから左右の手を更新する
 2. [HandController.cs](CaringFailures/Scripts/Hands/HandController.cs) と [IHandState.cs](CaringFailures/Scripts/Hands/IHandState.cs)：片手ごとのステートマシン。今の状態が決めた追従先とweightをRigへ書き込む。左右は別々の状態を持てる（片手で持ったまま、もう片方で触れる等）
-3. 手の状態：[Hands](CaringFailures/Scripts/Hands)（`IdleHandState`、`ReachHandState`、`HoldGripHandState`）、[Player/Hands](CaringFailures/Scripts/Player/Hands)（`TouchHandState`、`PageHandState`、`BareHandSurfaceState`）
+3. 手の状態：[Hands](CaringFailures/Scripts/Hands)（`IdleHandState`、`ReachHandState`、`HoldGripHandState`）、[Player/Hands](CaringFailures/Scripts/Player/Hands)（`TouchHandState`、`PageHandState`、`BareHandSurfaceState`）。持っている間は `HoldGripHandState` がアイテムの掴む位置（GripPoint）を掴み続け、アイテムが動けば手も付いていく
 4. 一連の動作：`PickUpSequence`、`DropSequence`、`TouchSequence`（スイッチ等へ手を伸ばし、触れた時点で効果を出す）、`ThrustSequence`、`ReadingSequence`（[Player/Hands](CaringFailures/Scripts/Player/Hands)）
 5. 触れる位置の指定：[InteractTouchPoint.cs](CaringFailures/Scripts/World/Interactable/InteractTouchPoint.cs)、掴む位置：[ItemGripPoints.cs](CaringFailures/Scripts/World/Items/ItemGripPoints.cs)
 
@@ -62,7 +62,7 @@
 ### SquareDeviant
 - ゲームのスクリプト全部（フォルダ直下）
 - 使用技術：Unity 6000.3.10f1（URP）、C#、UniTask、DOTween、Input System
-- 最初に作った作品です。入力と行動が同じクラスにあるなど、責務分離が不十分な箇所があります。この反省をCaringFailuresの設計に生かしました。
+- Unityで最初に作ったゲームです。入力と行動が同じクラスにあるなど、責務分離が不十分な箇所があります。この反省をCaringFailuresの設計に生かしました。
 
 ### CLOSED_SPACE_CLOSED_MIND
 - チーム開発のうち、自分が書いたスクリプトだけを載せています。読みやすいよう、元のプロジェクトの `Features/〇〇/Scripts/` のような階層は省いています。
